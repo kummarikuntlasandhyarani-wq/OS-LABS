@@ -1,0 +1,34 @@
+nspect and Modify Permissions
+mkdir -p ~/os-lab/s2
+cd ~/os-lab/s2
+
+printf "Permission demo\n" > access.txt
+ls -l access.txt
+chmod u=rw,g=r,o= access.txt
+ls -l access.txt
+chmod 640 access.txt
+ls -l access.txt
+
+
+Part 2: Symbolic versus Octal
+chmod u+x access.txt
+chmod go-w access.txt
+chmod 600 access.txt
+ls -l access.txt
+
+
+Part 3: Ownership – chown
+cd ~/os-lab/s2
+
+id
+ls -l access.txt
+chown "$(id -un):$(id -gn)" access.txt
+ls -l access.txt
+
+
+Part 4: umask – Default Permissions
+(umask 022; mkdir -p mask022; touch mask022/new.txt;
+ls -ld mask022; ls -l mask022/new.txt)
+
+(umask 077; mkdir -p mask077; touch mask077/new.txt;
+ls -ld mask077; ls -l mask077/new.txt)
